@@ -123,7 +123,10 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    cursor: auto;
   }
+
+
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
@@ -138,28 +141,66 @@ All colors MUST be HSL.
   .gradient-hero {
     background: var(--gradient-hero);
   }
-  
+
   .gradient-cta {
     background: var(--gradient-cta);
   }
-  
+
   .gradient-accent {
     background: var(--gradient-accent);
   }
-  
+
   .shadow-soft {
     box-shadow: var(--shadow-soft);
   }
-  
+
   .shadow-medium {
     box-shadow: var(--shadow-medium);
   }
-  
+
   .shadow-strong {
     box-shadow: var(--shadow-strong);
   }
-  
+
   .transition-smooth {
     transition: var(--transition-smooth);
   }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Custom Scrollbar - Stealth Dark Mode Style */
+@layer utilities {
+  /* Width */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px; /* For horizontal scrolling */
+  }
+
+  /* Track - Matches your bg-slate-950 (#020617) */
+  ::-webkit-scrollbar-track {
+    background: #020617;
+  }
+
+  /* Handle - Matches slate-700 (#334155) */
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+    /* This border creates the "floating" pill effect */
+    border: 2px solid #020617;
+  }
+
+  /* Handle on Hover - Lightens to slate-600 (#475569) */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+}
+
+/* Firefox Support */
+html {
+  /* Thin scrollbar, Slate-700 thumb, Slate-950 track */
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #020617;
 }

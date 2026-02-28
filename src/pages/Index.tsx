@@ -6,12 +6,14 @@ import Impact from "@/components/Impact";
 import Stories from "@/components/Stories";
 import GetInvolved from "@/components/GetInvolved";
 import Footer from "@/components/Footer";
+import SDGs from "@/components/SDGs";
+import Team from "@/components/Team";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="w-full">
       <Header />
-      <main>
+      <main className="w-full">
         <Hero />
         <About />
         <Programs />
@@ -19,6 +21,8 @@ const Index = () => {
         <Stories />
         <GetInvolved />
       </main>
+      <SDGs />
+      <Team />
       <Footer />
     </div>
   );
